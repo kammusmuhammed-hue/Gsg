@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VIP QR Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1a0033, #07000f 70%);
+      color: #eaeaea;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(20, 10, 40, 0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 36px 30px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 2rem;
+      color: #ff3d7f;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #cfcfe6;
+      margin-bottom: 26px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.35);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+    }
+
+    input::placeholder { color: #9a9ab3; }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff3d7f, #ff6fa5);
+      color: #fff;
+    }
+
+    #panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    #qr-box {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 16px;
+    }
+
+    #status {
+      font-size: 1.1rem;
+      color: #00ffb2;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    .device {
+      font-size: 0.95rem;
+      color: #cfcfe6;
+      line-height: 1.5;
+    }
+
+    .warning {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #ffb3c7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GİRİŞ -->
+  <div class="card" id="loginBox">
+    <h1>VIP Giriş</h1>
+    <div class="subtitle">
+      Bu panel <strong>MEHMET DEMİREL</strong> tarafından hazırlanmıştır.<br>
+      Sadece <strong>VIP kullanıcılar</strong> içindir.
+    </div>
+
+    <input type="text" id="user" placeholder="Kullanıcı Adı">
+    <input type="password" id="pass" placeholder="Şifre">
+    <button onclick="doLogin()">Giriş Yap</button>
+  </div>
+
+  <!-- PANEL -->
+  <div class="card" id="panel">
+    <h1>QR Bağlantı</h1>
+
+    <div id="qr-box">
+      <div id="qrcode"></div>
+    </div>
+
+    <div id="status">QR bekleniyor...</div>
+    <div class="device" id="device"></div>
+
+    <div class="warning">
+      QR kodu hedef cihaza okutunuz
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    function doLogin() {
+      const u = user.value.trim();
+      const p = pass.value.trim();
+
+      if (!u || !p) {
+        alert("Kullanıcı adı ve şifre giriniz");
+        return;
+      }
+
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("panel").style.display = "flex";
+
+      generateQR();
+      fakeConnect();
+    }
+
+    function generateQR() {
+      const token = "vip-" + Date.now().toString(36);
+      qrcode.innerHTML = "";
+      new QRCode(qrcode, {
+        text: token,
+        width: 220,
+        height: 220,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function fakeConnect() {
+      setTimeout(() => {
+        status.textContent = "Bağlantı kuruldu ✓";
+        const devices = ["iPhone 16 Pro Max", "Galaxy S25 Ultra", "Pixel 9 Pro"];
+        const dev = devices[Math.floor(Math.random() * devices.length)];
+        const ip = "192.168." + Math.floor(Math.random()*255) + "." + Math.floor(Math.random()*255);
+        device.innerHTML = "Cihaz: <strong>" + dev + "</strong><br>IP: " + ip;
+      }, 3500);
+    }
+  </script>
+
+</body>
+</html>
